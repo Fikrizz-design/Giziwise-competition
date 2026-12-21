@@ -1,10 +1,1 @@
-export default {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
-  theme: {
-    extend: {
-      colors: { cream: "#F6F1E7", ink: "#1E2A22", leaf: "#2F5D3A", chili: "#C8442B", sand: "#E9E0CC" },
-      fontFamily: { head: ["Fraunces", "serif"], body: ['"Instrument Sans"', "sans-serif"] },
-    },
-  },
-  plugins: [],
-};
+export default{content:["./index.html","./src/**/*.{js,jsx}"],theme:{extend:{colors:{bg:"#EEF2F9",ink:"#0F172A",pri:"#2563EB",mint:"#BBF7D0",lilac:"#E9D5FF",peach:"#FED7AA",sky:"#BAE6FD",rose:"#FECACA",lemon:"#FEF3C7"},fontFamily:{sans:['"Plus Jakarta Sans"',"sans-serif"]}}},plugins:[]};

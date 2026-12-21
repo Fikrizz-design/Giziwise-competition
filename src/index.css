@@ -1,6 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-body{@apply bg-cream text-ink font-body}
-.btn{@apply bg-leaf text-cream px-5 py-2.5 font-semibold disabled:opacity-50 hover:bg-ink transition-colors}
-.inp{@apply w-full border-2 border-ink bg-cream px-3 py-2 focus:outline-none focus:border-chili}
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-bg font-sans text-ink antialiased}
+@layer components{
+.nb{@apply rounded-2xl border-2 border-ink shadow-[4px_4px_0_#0F172A]}
+.nbs{@apply rounded-xl border-2 border-ink shadow-[2px_2px_0_#0F172A]}
+.pill{@apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1 text-xs font-extrabold uppercase tracking-wide shadow-[2px_2px_0_#0F172A]}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-pri px-5 py-3 font-bold text-white shadow-[3px_3px_0_#0F172A] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50}
+.btn-o{@apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-white px-3 py-2 text-sm font-bold shadow-[2px_2px_0_#0F172A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none}
+.inp{@apply w-full rounded-xl border-2 border-ink bg-white px-4 py-3 font-semibold shadow-[2px_2px_0_#0F172A] focus:outline-none focus:ring-2 focus:ring-pri/40}
+.lbl{@apply mb-1 block text-xs font-extrabold uppercase tracking-wide}}

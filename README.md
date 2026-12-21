@@ -1,12 +1,5 @@
-# GiziWise AI (Vite + React)
-
-## Jalankan lokal
+# GiziWise AI (Vite + React + Groq)
 1. `npm install`
-2. Salin `.env.example` ke `.env.local`, isi `GEMINI_API_KEY` (aistudio.google.com). Supabase boleh dikosongkan, hanya fitur Jurnal yang butuh.
-3. `npm run dev` lalu buka http://localhost:5173
-
-## Supabase (opsional)
-Jalankan isi `supabase.sql` di SQL Editor Supabase. Isi `SUPABASE_URL` dan `SUPABASE_SERVICE_KEY`.
-
-## Deploy ke Vercel
-Push ke GitHub, import di Vercel (preset Vite terdeteksi otomatis), isi env yang sama di Settings > Environment Variables. Folder `api/` otomatis jadi serverless function.
+2. `npm run dev` lalu buka http://localhost:5173 (buat `.env.local` dari `.env.example`, isi GROQ_API_KEY).
+3. Deploy: push ke GitHub (jangan commit key. Isi GROQ_API_KEY di Vercel > Settings > Environment Variables), import ke Vercel.
+Tim vardes: Fikri, Wahyu, Nazril.

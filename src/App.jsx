@@ -1,31 +1,17 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
+import { useApp } from "./store.jsx";
+import { Nav, Card, Pill, ProfileForm } from "./ui.jsx";
 import Home from "./pages/Home.jsx";
-import Coba from "./pages/Coba.jsx";
-import Panduan from "./pages/Panduan.jsx";
-
-export default function App() {
-  return (
-    <>
-      <header className="border-b-2 border-ink">
-        <nav className="max-w-4xl mx-auto flex items-center justify-between p-4">
-          <Link to="/" className="font-head text-2xl font-bold">Gizi<span className="text-chili">Wise</span></Link>
-          <div className="flex gap-5 text-sm font-semibold">
-            <Link to="/panduan">Panduan</Link>
-            <Link to="/coba" className="text-chili">Coba sekarang</Link>
-          </div>
-        </nav>
-      </header>
-      <main className="max-w-4xl mx-auto p-4">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/coba" element={<Coba />} />
-          <Route path="/panduan" element={<Panduan />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </main>
-      <footer className="max-w-4xl mx-auto p-4 text-xs border-t border-ink/30 mt-16">
-        Informasi umum, bukan pengganti saran dokter atau ahli gizi.
-      </footer>
-    </>
-  );
-}
+import Foto from "./pages/Foto.jsx";
+import Riwayat from "./pages/Riwayat.jsx";
+import Stats from "./pages/Stats.jsx";
+import Asisten from "./pages/Asisten.jsx";
+import Tentang from "./pages/Tentang.jsx";
+function Welcome(){const{setProf}=useApp();return(<div className="mx-auto max-w-xl space-y-5 px-4 py-8">
+<div><Pill c="bg-mint">GiziWise AI</Pill><h1 className="mt-4 text-4xl font-extrabold leading-tight">Kenali isi piringmu, capai targetmu.</h1>
+<p className="mt-3 font-semibold text-ink/70">Foto makanan, hitung kalori dan makro, pantau streak harian. Isi profil dulu supaya targetmu dihitung pas.</p></div>
+<div className="grid grid-cols-3 gap-2 text-center text-xs font-bold uppercase">{[["Scan foto","bg-sky"],["Target harian","bg-lilac"],["Progres tersimpan","bg-peach"]].map(([t,c])=><div key={t} className={`nbs p-3 ${c}`}>{t}</div>)}</div>
+<Card><h2 className="mb-4 text-lg font-extrabold">Set profil</h2><ProfileForm label="Simpan dan mulai" onSave={setProf}/></Card>
+<p className="text-center text-xs font-semibold text-ink/50">Data tersimpan di perangkat ini.</p></div>)}
+export default function App(){const{prof}=useApp();if(!prof?.name)return <Welcome/>;
+return(<><main className="mx-auto max-w-xl px-4 pb-32 pt-5"><Routes><Route path="/" element={<Home/>}/><Route path="/foto" element={<Foto/>}/><Route path="/history" element={<Riwayat/>}/><Route path="/stats" element={<Stats/>}/><Route path="/asisten" element={<Asisten/>}/><Route path="/tentang" element={<Tentang/>}/><Route path="*" element={<Home/>}/></Routes></main><Nav/></>)}
