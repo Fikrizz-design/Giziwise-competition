@@ -8,7 +8,7 @@ export const Prog=({v,max,color="bg-pri"})=>{const w=Math.min(100,max?v/max*100:
 export const Err=({e})=>e?<p className="nbs anim-pop mt-3 bg-rose p-3 text-sm font-semibold">{e}</p>:null;
 export const Macro=({p,c,f,t})=><div className="grid grid-cols-3 gap-2">{[["Protein",p,t?.pro,"bg-mint"],["Karbo",c,t?.carb,"bg-peach"],["Lemak",f,t?.fat,"bg-rose"]].map(([n,v,m,col])=><div key={n} className={`nbs p-2 text-center ${col}`}><b className="text-lg">{Math.round(v||0)}g</b><div className="text-[10px] font-bold uppercase">{n}{m?` / ${m}g`:""}</div></div>)}</div>;
 export function Nav(){const it=[["/",Home,"Beranda"],["/history",ClipboardList,"Riwayat"],["/foto",Camera,"Foto"],["/stats",BarChart3,"Statistik"],["/asisten",Sparkles,"Asisten"]];
-return <nav className="fixed inset-x-0 bottom-0 z-20 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))]"><div className="nb mx-auto flex max-w-xl items-end justify-around bg-card px-2 py-2">{it.map(([to,I,l])=>to==="/foto"?<NavLink key={to} to={to} className="-mt-9 flex flex-col items-center text-[10px] font-extrabold uppercase"><span className="relative mb-1 block"><span className="fab-ring absolute inset-0 rounded-full bg-acc"/><span className="nb relative grid h-16 w-16 place-items-center rounded-full bg-acc transition-transform duration-200 active:scale-90"><I size={28}/></span></span>{l}</NavLink>:<NavLink key={to} to={to} end={to==="/"} className={({isActive})=>`flex w-16 flex-col items-center gap-0.5 rounded-2xl border-2 px-2 py-1.5 text-[10px] font-extrabold uppercase transition-colors duration-200 ${isActive?"border-line bg-lemon":"border-transparent"}`}>{({isActive})=><><I size={22} className={isActive?"nav-pop":""}/>{l}</>}</NavLink>)}</div></nav>}
+return <nav className="fixed inset-x-0 bottom-0 z-20 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))]"><div className="nb mx-auto flex max-w-xl items-center justify-around rounded-full bg-[#1C1228] px-2 py-2 text-[#FFFDF8]">{it.map(([to,I,l])=><NavLink key={to} to={to} end={to==="/"} aria-label={l} className={({isActive})=>`flex w-16 flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-extrabold transition-all duration-300 active:scale-90 ${isActive?"bg-lemon":to==="/foto"?"bg-acc":""}`}>{({isActive})=><><I size={22} className={isActive?"nav-pop":""}/>{l}</>}</NavLink>)}</div></nav>}
 export function ProfileForm({init,onSave,label}){
   const[f,setF]=useState({name:"",g:"m",a:25,w:60,h:165,k:1.375,t:0,...init});
   const s=k=>e=>setF({...f,[k]:["name","g"].includes(k)?e.target.value:+e.target.value});
@@ -44,14 +44,7 @@ export function FireStreak({n=0,size=56,lite=false}){
     {sp.map(([x,d,dl],i)=><i key={i} className="em" style={{"--x":x+"px","--d":d+"s",animationDelay:dl+"s"}}/>)}
   </span>}
 
-export function Splash({msg,dur=1900,onDone}){
+export function Splash({dur=1900,onDone}){
   const[out,setOut]=useState(false);
-  useEffect(()=>{document.getElementById("boot")?.remove();const a=setTimeout(()=>setOut(true),dur),b=setTimeout(()=>onDone?.(),dur+700);return()=>{clearTimeout(a);clearTimeout(b)}},[]);
-  return <div className={`splash ${out?"out":""}`} style={{"--sd":Math.max(600,dur-1100)+"ms"}} role="status" aria-label="Memuat GiziWise">
-    <i className="bl b1"/><i className="bl b2"/><i className="bl b3"/><i className="bl b4"/>
-    <div className="sp-c">
-      <div className="sp-card"><div className="fl"><img src="/logo.png" alt="GiziWise"/></div><span className="sp-tag">AI</span></div>
-      <h1 className="sp-t"><span>Gizi</span><span className="w">Wise</span></h1>
-      {msg?<div className="sp-msg">{msg}</div>:<div className="sp-pills"><span className="p1">jaga pola makan mu</span><span className="p2">mari bersama kita hidup sehat</span></div>}
-      <div className="sp-bar"><i/></div>
-    </div></div>}
+  useEffect(()=>{document.getElementById("boot")?.remove();const a=setTimeout(()=>setOut(true),dur),b=setTimeout(()=>onDone?.(),dur+750);return()=>{clearTimeout(a);clearTimeout(b)}},[]);
+  return <div className={`splash ${out?"out":""}`} role="status" aria-label="Memuat GiziWise"><img src="/logo.png" alt=""/><h1 className="sp-t">Gizi<span>Wise</span></h1></div>}
