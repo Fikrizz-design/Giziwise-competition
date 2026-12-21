@@ -1,1 +1,2 @@
-export default{content:["./index.html","./src/**/*.{js,jsx}"],theme:{extend:{colors:{bg:"#EEF2F9",ink:"#0F172A",pri:"#2563EB",mint:"#BBF7D0",lilac:"#E9D5FF",peach:"#FED7AA",sky:"#BAE6FD",rose:"#FECACA",lemon:"#FEF3C7"},fontFamily:{sans:['"Plus Jakarta Sans"',"sans-serif"]}}},plugins:[]};
+const v=n=>`rgb(var(--c-${n}) / <alpha-value>)`;
+export default{darkMode:"class",content:["./index.html","./src/**/*.{js,jsx}"],theme:{extend:{colors:{bg:v("bg"),card:v("card"),ink:v("ink"),pri:"#2563EB",mint:v("mint"),lilac:v("lilac"),peach:v("peach"),sky:v("sky"),rose:v("rose"),lemon:v("lemon")},fontFamily:{sans:['"Plus Jakarta Sans"',"sans-serif"]}}},plugins:[]};

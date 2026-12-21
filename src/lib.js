@@ -1,5 +1,6 @@
 import { FOOD_DATABASE, ADDONS_CATALOG } from "./data/nutrition-db.js";
 export const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+export const LIMIT=5;
 export const dayKey=t=>new Date(t).toLocaleDateString("sv");
 export const stamp=d=>new Date(d+"T"+new Date().toTimeString().slice(0,8)).getTime();
 export const calc=p=>{const bmr=Math.round(10*p.w+6.25*p.h-5*p.a+(p.g==="m"?5:-161)),tdee=Math.round(bmr*p.k),kcal=Math.max(1200,tdee+p.t),pro=Math.round(p.w*1.2),fat=Math.round(kcal*.25/9);return{bmr,tdee,kcal,pro,fat,carb:Math.max(0,Math.round((kcal-pro*4-fat*9)/4)),bmi:+(p.w/((p.h/100)**2)).toFixed(1)}};
@@ -11,7 +12,7 @@ export async function call(body){
   let ctx="";const p=load("gw_prof",null);if(p?.w)ctx=`Profil pengguna: ${p.g==="m"?"laki-laki":"perempuan"}, ${p.a} tahun, ${p.w} kg, ${p.h} cm, target ${calc(p).kcal} kkal/hari.`;
   const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,ctx})});
   const t=await r.text();let j;try{j=JSON.parse(t)}catch{throw new Error(`Server membalas tidak valid (${r.status}). Pastikan /api/ai berjalan.`)}
-  if(!r.ok)throw new Error(j.error||"Gagal");return j;
+  if(!r.ok){if(/429|rate|limit/i.test(j.error||""))throw new Error("Batas AI per menit tercapai. Tunggu sekitar 1 menit lalu coba lagi.");throw new Error(j.error||"Gagal")}return j;
 }
 export const imgTo=(f,max,q)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};i.onerror=()=>rej(new Error("Format foto tidak didukung, coba JPG atau PNG"));i.src=URL.createObjectURL(f)});
 const sm=(cs,k)=>cs.reduce((s,x)=>s+(+x[k]||0),0),r1=n=>Math.round(n*10)/10;
