@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <script>
       // pasang tema sebelum render supaya tidak berkedip
-      try{var t=localStorage.getItem("gw_theme")||"light";var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark")}catch(e){}
+      try{var t=localStorage.getItem("gw_theme")||"light";if(t==="glass")document.documentElement.classList.add("glass");var d=t==="dark"||t==="glass"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark")}catch(e){}
     </script>
     <style>
       #boot{position:fixed;inset:0;z-index:99;background:#FF6448}

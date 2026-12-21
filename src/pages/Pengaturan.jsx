@@ -34,7 +34,7 @@ export default function Pengaturan(){
     </Card>
 
     <Card><H i={Sun} t="Tampilan"/>
-      <Seg v={theme} set={setTheme} opts={[["light","Terang",Sun],["dark","Gelap",Moon],["auto","Otomatis",Monitor]]}/>
+      <Seg v={theme} set={setTheme} opts={[["light","Terang",Sun],["dark","Gelap",Moon],["auto","Otomatis",Monitor],["glass","Glass",Droplets]]}/>
       <p className="mt-2 text-xs font-semibold text-ink/60">Otomatis mengikuti tema HP atau browser kamu.</p>
     </Card>
 

@@ -4,7 +4,7 @@
 --c-bg:255 244 228;--c-card:255 253 248;--c-ink-base:28 18 40;--c-ink:28 18 40;--c-line:28 18 40;--c-inkc:28 18 40;
 --c-pri:178 232 76;--c-acc:255 100 72;
 --c-mint:190 238 150;--c-lilac:196 176 255;--c-peach:255 180 132;--c-sky:142 208 255;--c-rose:255 156 196;--c-lemon:255 210 70;--c-splash:255 100 72;color-scheme:light}
-.dark{--c-bg:22 15 37;--c-card:38 27 62;--c-ink-base:246 240 255;--c-ink:246 240 255;--c-line:116 94 166;--c-inkc:25 14 40;
+.dark{--c-bg:22 15 37;--c-card:38 27 62;--c-ink-base:246 240 255;--c-ink:246 240 255;--c-line:214 208 230;--c-inkc:25 14 40;
 --c-pri:190 242 100;--c-acc:255 118 94;
 --c-mint:165 232 160;--c-lilac:185 163 255;--c-peach:255 170 128;--c-sky:132 204 250;--c-rose:250 148 196;--c-lemon:255 211 92;--c-splash:22 15 37;color-scheme:dark}
 
@@ -46,8 +46,6 @@
 .anim-fade{animation:fade .25s ease backwards}
 .nav-pop{animation:navPop .45s var(--spring)}
 .fab-ring{animation:fab 2.4s ease-out infinite;will-change:transform,opacity}
-.page>*{animation:pageIn .65s var(--ease) backwards}
-.page>*:nth-child(2){animation-delay:.08s}.page>*:nth-child(3){animation-delay:.16s}.page>*:nth-child(4){animation-delay:.24s}.page>*:nth-child(5){animation-delay:.3s}.page>*:nth-child(n+6){animation-delay:.36s}
 .grow{transform-origin:left;animation:grow .9s var(--ease) both}
 .dot{animation:dots 1.2s infinite ease-in-out}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -55,10 +53,11 @@
 /* ===== Splash ===== */
 .splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:26px;background:rgb(var(--c-splash));transition:opacity .7s var(--ease),transform .7s var(--ease),visibility .7s}
 .splash.out{opacity:0;transform:scale(1.08);visibility:hidden}
-.splash img{width:136px;height:136px;object-fit:contain;padding:18px;box-sizing:content-box;background:#FFFDF8;border:3px solid #1C1228;border-radius:44px;box-shadow:8px 8px 0 #1C1228;animation:spPop 1s var(--spring) both}
+.eyes{display:flex;gap:8px;animation:pop .8s var(--spring) both}
+.eyes i{width:56px;height:66px;border-radius:50%;background:radial-gradient(circle at 62% 38%,#fff 0 7px,#1C1228 8px 22px,#fff 23px);border:3px solid #1C1228;animation:blink 2.2s ease-in-out .7s infinite}
+@keyframes blink{0%,42%,52%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
 .sp-t{font-size:56px;font-weight:800;line-height:1;color:#FFFDF8;animation:rise .8s var(--ease) .35s both}
 .sp-t span{color:rgb(var(--c-lemon))}
-@keyframes spPop{from{opacity:0;transform:translateY(30px) scale(.7) rotate(-12deg)}to{opacity:1;transform:rotate(-4deg)}}
 
 /* ===== Transisi ===== */
 .route{animation:fade .35s ease both}
@@ -87,3 +86,30 @@
 @keyframes fEmber{0%{opacity:0;transform:translate3d(0,0,0) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--x),-60px,0) scale(.2)}}
 .fire.off svg{animation:none;filter:grayscale(1);opacity:.35}
 .fire.off .f-o,.fire.off .f-m,.fire.off .f-i{animation:none}
+
+/* ===== Banner ===== */
+.banner{position:relative;overflow:hidden;min-height:230px;padding:20px;background:#FF6448;color:#1C1228}
+.dark .banner{background:#2B1755;color:#fff}
+.dark .banner .bg-lemon,.dark .banner .bg-mint{color:#1C1228}
+.dark .banner a{background:#BEF264;color:#1C1228}
+.plate{position:absolute;width:210px;right:-55px;top:28px;animation:spin 40s linear infinite}
+.stiker{position:absolute;right:10px;bottom:12px;rotate:-8deg}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Gelap: tepi putih tipis ===== */
+.dark :is(.nb,.nbs,.pill,.btn,.btn-o,.inp){border-width:1px;border-color:rgb(255 255 255/.55);box-shadow:3px 3px 0 rgb(6 3 14/.55)}
+
+/* ===== Liquid glass ===== */
+.glass body{background:radial-gradient(circle at 0 10%,#7B4DFF99,transparent 45%),radial-gradient(circle at 100% 40%,#FF648888,transparent 45%),radial-gradient(circle at 20% 90%,#1FC8B488,transparent 50%),#151225;background-attachment:fixed;min-height:100vh}
+.glass :is(.nb,.nbs,.pill,.btn,.btn-o,.inp){border:1px solid rgb(255 255 255/.16);box-shadow:inset 1.5px 1.5px 0 -.5px rgb(255 255 255/.65),inset -1.5px -1.5px 0 -.5px rgb(255 255 255/.4),0 10px 28px rgb(0 0 0/.22)}
+.glass :is(.nb,.pill){-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.glass .bg-card{background-color:rgb(255 255 255/.1)}
+.glass nav .nb{background-color:rgb(20 16 36/.45)}
+.glass .bg-acc,.glass .\!bg-acc{background-color:rgb(var(--c-acc)/.82)!important}
+.glass .bg-mint{background-color:rgb(var(--c-mint)/.82)}
+.glass .bg-lilac{background-color:rgb(var(--c-lilac)/.82)}
+.glass .bg-sky{background-color:rgb(var(--c-sky)/.82)}
+.glass .bg-peach{background-color:rgb(var(--c-peach)/.82)}
+.glass .bg-lemon{background-color:rgb(var(--c-lemon)/.85)}
+.glass .banner{background:rgb(255 255 255/.12)}
+.glass select option{background:#221C38}

@@ -44,7 +44,7 @@ export function FireStreak({n=0,size=56,lite=false}){
     {sp.map(([x,d,dl],i)=><i key={i} className="em" style={{"--x":x+"px","--d":d+"s",animationDelay:dl+"s"}}/>)}
   </span>}
 
-export function Splash({dur=1900,onDone}){
+export function Splash({dur=1900,onDone,onOut}){
   const[out,setOut]=useState(false);
-  useEffect(()=>{document.getElementById("boot")?.remove();const a=setTimeout(()=>setOut(true),dur),b=setTimeout(()=>onDone?.(),dur+750);return()=>{clearTimeout(a);clearTimeout(b)}},[]);
-  return <div className={`splash ${out?"out":""}`} role="status" aria-label="Memuat GiziWise"><img src="/logo.png" alt=""/><h1 className="sp-t">Gizi<span>Wise</span></h1></div>}
+  useEffect(()=>{document.getElementById("boot")?.remove();const a=setTimeout(()=>{setOut(true);onOut?.()},dur),b=setTimeout(()=>onDone?.(),dur+750);return()=>{clearTimeout(a);clearTimeout(b)}},[]);
+  return <div className={`splash ${out?"out":""}`} role="status" aria-label="Memuat GiziWise"><div className="eyes" aria-hidden="true"><i/><i/></div><h1 className="sp-t">Gizi<span>Wise</span></h1></div>}
