@@ -5,7 +5,7 @@
 
 ## Fitur v5+
 - **2 API key bergantian**: key 1 dipakai dulu, kalau kena limit (429) otomatis pindah ke key 2. Bisa tambah `GROQ_API_KEY_3` atau `GROQ_API_KEYS=a,b,c`.
-- Banner di Beranda, splash logo saat buka app / setelah set profil.
+- Tampilan neo-brutalism (terang default, gelap opsional), banner di Beranda, splash logo saat buka app / setelah set profil.
 - Tema Terang / Gelap / Otomatis (Pengaturan).
 - Animasi api streak.
 - Pengaturan: ubah profil, tema, target air, install aplikasi (PWA), ekspor/impor/hapus data.

@@ -9,7 +9,7 @@ const sum=(ms,k)=>ms.reduce((s,m)=>s+(+m[k]||0),0);
 function Result({r,onSave}){const ms=r.makanan||[];return(<Card className="anim-pop mt-4"><div className="flex items-start justify-between gap-2"><div><h2 className="text-xl font-extrabold">{r.menu||"Hasil analisis"}</h2><p className="mt-1 text-sm font-semibold text-ink/70">{r.deskripsi}</p></div><Pill c="bg-mint">Skor {r.skor}/10</Pill></div>
 <p className="mt-3 text-4xl font-extrabold">{r.total_kalori}<span className="text-base font-bold text-ink/60"> kkal</span></p>
 <div className="mt-3"><Macro p={sum(ms,"protein_g")} c={sum(ms,"karbo_g")} f={sum(ms,"lemak_g")}/></div>
-{ms.length>0&&<div className="mt-3 space-y-1">{ms.map((m,i)=><div key={i} className="flex justify-between border-t-2 border-ink/10 py-1.5 text-sm font-semibold"><span>{m.nama} <span className="text-ink/50">{m.porsi}</span></span><b>{m.kalori}</b></div>)}</div>}
+{ms.length>0&&<div className="mt-3 space-y-1">{ms.map((m,i)=><div key={i} className="flex justify-between border-t-2 border-line/10 py-1.5 text-sm font-semibold"><span>{m.nama} <span className="text-ink/50">{m.porsi}</span></span><b>{m.kalori}</b></div>)}</div>}
 {r.saran&&<p className="nbs mt-3 bg-lemon p-3 text-sm font-semibold">{r.saran}</p>}
 {ms.length>0&&<button className="btn mt-4 w-full" onClick={onSave}>Simpan ke riwayat</button>}</Card>)}
 export default function Foto(){
@@ -33,6 +33,6 @@ export default function Foto(){
   {list.map(x=><div key={x.id} className="nbs flex items-center gap-2 bg-card p-3"><span className="text-2xl">{x.emoji}</span><div className="min-w-0 flex-1"><p className="truncate text-sm font-extrabold">{x.name}</p><p className="text-xs font-semibold text-ink/60">{x.k} kkal . P{x.p} K{x.c} L{x.f}</p></div>
   <select className="nbs bg-card p-1 text-xs font-bold" value={qty[x.id]||1} onChange={v=>setQty({...qty,[x.id]:+v.target.value})}>{[.5,1,1.5,2].map(n=><option key={n} value={n}>{n}x</option>)}</select>
   <button className="btn-o !p-2" aria-label="Favorit" onClick={()=>toggleFav(x)}><Bookmark size={16}/></button>
-  <button className="btn-o !bg-pri !p-2 !text-white" aria-label="Tambah" onClick={()=>{const m=qty[x.id]||1;add({name:m===1?x.name:`${x.name} (${m}x)`,k:Math.round(x.k*m),p:+(x.p*m).toFixed(1),c:+(x.c*m).toFixed(1),f:+(x.f*m).toFixed(1),src:"daftar"},date);done()}}><Plus size={16}/></button></div>)}</div>}
+  <button className="btn-o !bg-pri !p-2" aria-label="Tambah" onClick={()=>{const m=qty[x.id]||1;add({name:m===1?x.name:`${x.name} (${m}x)`,k:Math.round(x.k*m),p:+(x.p*m).toFixed(1),c:+(x.c*m).toFixed(1),f:+(x.f*m).toFixed(1),src:"daftar"},date);done()}}><Plus size={16}/></button></div>)}</div>}
   {mode==="teks"&&<Card><label><span className="lbl">Apa yang kamu makan?</span><input className="inp" value={txt} onChange={x=>setTxt(x.target.value)} placeholder="Contoh: nasi uduk, telur balado, tempe orek"/></label>
   <button className="btn mt-3 w-full" disabled={l||!txt.trim()||used>=LIMIT} onClick={ai}><PenLine size={18}/>{l?"Menghitung...":"Hitung kalori dengan AI"}</button><Err e={e}/>{r&&<Result r={r} onSave={()=>saveAI("teks")}/>}</Card>}</div>)}

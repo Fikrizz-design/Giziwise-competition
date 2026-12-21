@@ -4,10 +4,10 @@ const C=createContext();export const useApp=()=>useContext(C);
 export function Provider({children}){
   const[prof,setProf]=useState(()=>load("gw_prof",null)),[log,setLog]=useState(()=>load("gw_log",[])),[water,setWater]=useState(()=>load("gw_water",{})),[favs,setFavs]=useState(()=>load("gw_favs",[]));
   useEffect(()=>{try{[["gw_prof",prof],["gw_log",log],["gw_water",water],["gw_favs",favs]].forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))}catch{}},[prof,log,water,favs]);
-  const[theme,setThemeS]=useState(()=>{try{return localStorage.getItem("gw_theme")||"auto"}catch{return"auto"}}),[goalWater,setGoalWater]=useState(()=>load("gw_wgoal",2000));
+  const[theme,setThemeS]=useState(()=>{try{return localStorage.getItem("gw_theme")||"light"}catch{return"light"}}),[goalWater,setGoalWater]=useState(()=>load("gw_wgoal",2000));
   const setTheme=t=>{setThemeS(t);try{localStorage.setItem("gw_theme",t)}catch{}};
   useEffect(()=>{try{localStorage.setItem("gw_wgoal",JSON.stringify(goalWater))}catch{}},[goalWater]);
-  useEffect(()=>{const mq=matchMedia("(prefers-color-scheme: dark)"),ap=()=>{const d=theme==="dark"||(theme==="auto"&&mq.matches);document.documentElement.classList.toggle("dark",d);document.querySelector('meta[name="theme-color"]')?.setAttribute("content",d?"#0B1220":"#5B9A47")};ap();mq.addEventListener?.("change",ap);return()=>mq.removeEventListener?.("change",ap)},[theme]);
+  useEffect(()=>{const mq=matchMedia("(prefers-color-scheme: dark)"),ap=()=>{const d=theme==="dark"||(theme==="auto"&&mq.matches);document.documentElement.classList.toggle("dark",d);document.querySelector('meta[name="theme-color"]')?.setAttribute("content",d?"#0F0E14":"#FFF6E5")};ap();mq.addEventListener?.("change",ap);return()=>mq.removeEventListener?.("change",ap)},[theme]);
   const[q,setQ]=useState(()=>load("gw_quota",{d:"",n:0})),used=q.d===dayKey(Date.now())?q.n:0;
   const spend=()=>{const d=dayKey(Date.now()),v={d,n:(q.d===d?q.n:0)+1};setQ(v);try{localStorage.setItem("gw_quota",JSON.stringify(v))}catch{}};
   const[toast,setToast]=useState(null),tm=useRef();const say=m=>{setToast({m,k:Date.now()});clearTimeout(tm.current);tm.current=setTimeout(()=>setToast(null),1800)};

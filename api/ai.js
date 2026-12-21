@@ -4,7 +4,7 @@ const KEYS=()=>[process.env.GROQ_API_KEY,process.env.GROQ_API_KEY_2,process.env.
 const KEY=()=>KEYS()[0]||"";
 const cool=new Map(); // key -> waktu (ms) sampai boleh dipakai lagi
 const SWITCH=[401,403,429,498,503];
-const SYS="Kamu ahli gizi Indonesia. Jawab dalam bahasa Indonesia yang hangat dan ringkas. Kenali makanan lokal (nasi, tempe, plecing kangkung, ayam taliwang, soto). Beri angka perkiraan, akui ketidakpastian, dan sarankan ke dokter untuk kondisi medis.";
+const SYS="Kamu adalah ahli gizi Indonesia. Jawab dalam bahasa Indonesia yang hangat dan ringkas. contoh makanan lokal khas ntb Kenali makanan lokal (nasi, tempe, plecing kangkung, ayam taliwang, soto, singang, sepat). Beri angka perkiraan, akui ketidakpastian, dan sarankan ke dokter untuk kondisi medis.";
 const TEXT_MODEL=()=>process.env.GROQ_MODEL||"qwen/qwen3.8-27b",VISION_MODEL=()=>process.env.GROQ_VISION_MODEL||"qwen/qwen3.8-27b";
 const SCHEMA='{"menu":"nama hidangan singkat","deskripsi":"1 kalimat","makanan":[{"nama":"","porsi":"","kalori":0,"protein_g":0,"karbo_g":0,"lemak_g":0}],"total_kalori":0,"skor":1-10,"catatan":"","saran":""}';
 async function ai(content,json,model,ctx="",max=600){
