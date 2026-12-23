@@ -20,8 +20,8 @@ const H=({i:I,t}:any)=><div className="mb-3 flex items-center gap-2"><I size={18
 
 export default function Pengaturan(){
   const{prof,setProf,log,setLog,water,setWater,favs,setFavs,theme,setTheme,goalWater,setGoalWater,say}=useApp();
-  const ins=useInstall(),[edit,setEdit]=useState(false),[keys,setKeys]=useState(null),[sb,setSb]=useState(null);
-  useEffect(()=>{call({mode:"status"}).then(j=>{setKeys(j.keys);setSb(!!j.supabase)}).catch(()=>{setKeys(-1);setSb(false)})},[]);
+  const ins=useInstall(),[edit,setEdit]=useState(false),[keys,setKeys]=useState(null);
+  useEffect(()=>{call({mode:"status"}).then(j=>setKeys(j.keys)).catch(()=>setKeys(-1))},[]);
   const t=calc(prof);
   const exportData=()=>{const b=new Blob([JSON.stringify({app:"giziwise",v:5,prof,log,water,favs},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="giziwise-data-"+new Date().toLocaleDateString("sv")+".json";a.click();URL.revokeObjectURL(a.href);say("Data diekspor")};
   const importData=ev=>{const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=="giziwise")throw 0;if(!confirm("Timpa data sekarang dengan isi file ini?"))return;d.prof?.name&&setProf(d.prof);setLog(d.log||[]);setWater(d.water||{});setFavs(d.favs||[]);say("Data diimpor")}catch{alert("File tidak valid. Pakai file hasil ekspor GiziWise.")}};r.readAsText(f);ev.target.value=""};
@@ -52,16 +52,15 @@ export default function Pengaturan(){
         <p className="mt-2 text-xs font-semibold text-ink/60">Tombol install otomatis muncul di sini jika Chrome mengizinkan. Syaratnya situs dibuka lewat https (misal setelah deploy ke Vercel).</p></>}
     </Card>
 
-    <Card><H i={KeyRound} t="Layanan AI & Database"/>
-      <p className="text-sm font-semibold">{keys===null?"Memeriksa...":keys>=2?`${keys} API key Groq aktif (ganti otomatis saat limit).`:keys===1?"1 API key Groq aktif. Tambah GROQ_API_KEY_2 di Vercel untuk cadangan.":keys===0?"Belum ada GROQ_API_KEY di server.":"Status AI tidak bisa dibaca."}</p>
-      <p className="mt-2 text-sm font-semibold">{sb===null?"Supabase: memeriksa...":sb?"Supabase: terhubung (hasil analisis AI disimpan ke cloud).":"Supabase: belum terhubung. Isi SUPABASE_URL & SUPABASE_SERVICE_KEY di Vercel."}</p>
+    <Card><H i={KeyRound} t="Layanan AI"/>
+      <p className="text-sm font-semibold">{keys===null?"Memeriksa...":keys>=2?`${keys} API key aktif. Jika satu kena limit, otomatis pindah ke key berikutnya.`:keys===1?"1 API key aktif. Tambah GROQ_API_KEY_2 di server agar ada cadangan saat limit.":keys===0?"Belum ada API key di server.":"Status layanan AI tidak bisa dibaca."}</p>
     </Card>
 
     <Card><H i={Download} t="Data"/>
       <div className="grid grid-cols-2 gap-2"><button className="btn-o" onClick={exportData}><Download size={16}/>Ekspor</button><label className="btn-o cursor-pointer"><Upload size={16}/>Impor<input type="file" accept="application/json,.json" className="hidden" onChange={importData}/></label></div>
       <button className="btn-o mt-2 w-full !bg-rose" onClick={reset}><Trash2 size={16}/>Hapus semua data</button>
-      <p className="mt-2 text-xs font-semibold text-ink/60">Profil & riwayat detail di perangkat ini. Jejak analisis AI ikut tersimpan di Supabase jika terhubung.</p>
+      <p className="mt-2 text-xs font-semibold text-ink/60">Data hanya tersimpan di perangkat ini. Ekspor dulu kalau mau pindah HP.</p>
     </Card>
 
-    <Link href="/tentang" className="nb flex items-center justify-between bg-card p-4 font-extrabold"><span className="flex items-center gap-2"><Info size={18}/>Tentang GiziWise</span><span className="text-xs text-ink/60">v2.0</span></Link>
+    <Link href="/tentang" className="nb flex items-center justify-between bg-card p-4 font-extrabold"><span className="flex items-center gap-2"><Info size={18}/>Tentang GiziWise</span><span className="text-xs text-ink/60">v5</span></Link>
   </div>)}

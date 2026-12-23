@@ -3,7 +3,7 @@
   "short_name": "GiziWise",
   "description": "Jaga pola makanmu. Mari bersama kita hidup sehat.",
   "lang": "id",
-  "start_url": "/",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

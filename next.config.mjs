@@ -1,6 +1,2 @@
-export default {
-  typescript: { ignoreBuildErrors: true },
-  async headers() {
-    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] }];
-  },
-};
+/** @type {import('next').NextConfig} */
+export default { reactStrictMode: true, typescript: { ignoreBuildErrors: true } };
