@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": null,
-  "installCommand": null,
-  "outputDirectory": null
+  "installCommand": "npm install",
+  "buildCommand": "next build",
+  "outputDirectory": ".next"
 }
