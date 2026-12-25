@@ -8,7 +8,7 @@ const KEY=()=>KEYS()[0]||"";
 const J=(d:any,status=200)=>Response.json(d,{status});
 const cool = new Map<string, number>();
 const SWITCH=[401,403,429,498,503];
-const SYS="Kamu adalah ahli gizi Indonesia. Jawab dalam bahasa Indonesia yang hangat dan ringkas. contoh makanan lokal khas ntb Kenali makanan lokal (nasi, tempe, ayam taliwang, soto, sepat). Aturan nama: ikan berkuah kuning disebut \'Singang\' atau \'Ikan kuah kuning\', jangan \'Singang kangkung\'. Kangkung rebus dengan sambal kacang disebut \'Plecing kangkung\'. Beri angka perkiraan, akui ketidakpastian, dan sarankan ke dokter untuk kondisi medis.";
+const SYS="Kamu adalah ahli gizi Indonesia. Jawab dalam bahasa Indonesia yang hangat dan ringkas. Kenali sendiri berbagai makanan Indonesia, termasuk makanan khas NTB, dan gunakan nama yang umum dipakai. Beri angka perkiraan, akui ketidakpastian, dan sarankan ke dokter untuk kondisi medis.";
 const TEXT_MODEL=()=>process.env.GROQ_MODEL||"qwen/qwen3.8-27b",VISION_MODEL=()=>process.env.GROQ_VISION_MODEL||"qwen/qwen3.8-27b";
 const SCHEMA='{"menu":"nama hidangan singkat","deskripsi":"1 kalimat","makanan":[{"nama":"","porsi":"","kalori":0,"protein_g":0,"karbo_g":0,"lemak_g":0}],"total_kalori":0,"skor":1-10,"catatan":"","saran":""}';
 async function ai(content: any, json: boolean, model: string, ctx = "", max = 600): Promise<string> {

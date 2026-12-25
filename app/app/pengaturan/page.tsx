@@ -35,8 +35,9 @@ export default function Pengaturan(){
     </Card>
 
     <Card><H i={Sun} t="Ukuran tampilan"/>
-      <p className="mb-3 text-sm font-semibold">Atur sesuai layar HP-mu. Kalau terlihat terlalu besar, pilih Kecil.</p>
-      <Seg v={scale} set={setScale} opts={[[85,"Kecil"],[100,"Normal"],[115,"Besar"]]}/>
+      <p className="mb-3 text-sm font-semibold">Atur sesuai layar HP-mu. Kalau terlihat terlalu besar, geser ke kiri.</p>
+      <input type="range" min={80} max={120} step={5} value={scale} onChange={e=>setScale(+e.target.value)} aria-label="Ukuran tampilan" className="w-full" style={{accentColor:"rgb(var(--c-acc))"}}/>
+      <div className="mt-1 flex justify-between text-xs font-extrabold"><span>Kecil</span><span>Normal</span><span>Besar</span></div>
     </Card>
 
     <Card><H i={Sun} t="Tampilan"/>

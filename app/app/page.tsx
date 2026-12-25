@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Droplets, Info, X, Trophy, Camera, Settings, Check, Headset, Scale, Ruler, ArrowUp, ArrowDown, Minus, Bell, ChevronRight } from "lucide-react";
 import { Link } from "@/components/router";
 import Banner from "@/components/banner";
@@ -61,7 +62,7 @@ export default function Home() {
         <div className="flex gap-2"><button className="btn-o" onClick={() => setWater({ ...water, [d]: Math.max(0, wt - 250) })}>-</button><button className="btn-o !bg-pri" onClick={() => setWater({ ...water, [d]: wt + 250 })}>+250 ml</button></div></div></Card>
       <Card><div className="flex items-center gap-2"><Trophy size={22} /><h2 className="text-xl font-extrabold">Lencana</h2></div><div className="mt-3 grid grid-cols-2 gap-2">{bd.map(([n, s, ok]) => <div key={n} className={`nbs p-3 ${ok ? "bg-lemon" : "bg-card opacity-50"}`}><p className="text-sm font-extrabold">{n}</p><p className="text-xs font-semibold">{s}</p></div>)}</div></Card>
       <Link to="/kontak" className="nb flex items-center gap-3 bg-mint p-5 transition-transform duration-300 active:scale-95"><Headset size={28} /><span><b className="block text-lg">Ada masalah atau saran?</b><span className="text-sm font-semibold">Chat CS lewat WhatsApp</span></span></Link>
-      {open && <div className={`${closing ? "closing" : ""} anim-fade fixed inset-0 z-30 grid place-items-center bg-black/60 p-4`}><div className="nb anim-pop max-h-[90vh] w-full max-w-md overflow-y-auto bg-card p-5"><div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-extrabold">Profil</h2><button onClick={tutup} className="nbs grid h-9 w-9 place-items-center bg-rose" aria-label="Tutup"><X size={18} /></button></div><ProfileForm init={prof} label="Simpan data diri" onSave={(p: any) => { setProf(p); tutup() }} /><p className="mt-3 text-center text-xs font-semibold text-ink/60">Target kalori dihitung ulang dari data terbaru.</p></div></div>}
+      {open && createPortal(<div className={`${closing ? "closing" : ""} anim-fade fixed inset-0 z-50 grid place-items-center bg-black/60 p-4`}><div className="nb anim-pop max-h-[90vh] w-full max-w-md overflow-y-auto bg-card p-5"><div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-extrabold">Profil</h2><button onClick={tutup} className="nbs grid h-9 w-9 place-items-center bg-rose" aria-label="Tutup"><X size={18} /></button></div><ProfileForm init={prof} label="Simpan data diri" onSave={(p: any) => { setProf(p); tutup() }} /><p className="mt-3 text-center text-xs font-semibold text-ink/60">Target kalori dihitung ulang dari data terbaru.</p></div></div>, document.body)}
     </div>
   );
 }

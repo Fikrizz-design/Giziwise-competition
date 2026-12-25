@@ -19,11 +19,11 @@ export default function Banner({ left, pct }: { left: number; pct: number }) {
     <div className="banner nb">
       <i className="bl b1" /><i className="bl b2" />
       <div className="relative z-10 flex items-start justify-between gap-2">
-        <div className="max-w-[60%]">
+        <div className="min-w-0 flex-1">
           <span className="pill bg-lemon"><Sparkles size={14} />{t}</span>
-          <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.02]">Isi piringmu<br />apa hari ini?</h2>
-          <p className="mt-2 text-sm font-bold">Sisa <b>{Math.max(0, left)}</b> kkal. Foto makananmu, AI yang hitung gizinya.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <h2 className="mt-2 text-2xl font-extrabold leading-tight">Isi piringmu apa hari ini?</h2>
+          <p className="mt-1 text-xs font-bold">Sisa <b>{Math.max(0, left)}</b> kkal. Foto makananmu, AI yang hitung gizinya.</p>
+          <div className="mt-3 flex gap-2">
             <Link to="/foto" className="bn-btn bn-dark"><Camera size={16} />Foto makanan</Link>
             <Link to="/asisten" className="bn-btn bn-light"><MessageCircle size={16} />Tanya AI</Link>
           </div>
