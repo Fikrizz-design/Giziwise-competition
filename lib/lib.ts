@@ -1,7 +1,7 @@
 import { FOOD_DATABASE, ADDONS_CATALOG } from "./nutrition-db";
 
 export const load = (k: string, d: any): any => { try { return JSON.parse(localStorage.getItem(k) as string) ?? d } catch { return d } };
-export const LIMIT = 5;
+export const LIMIT = 15;
 export const dayKey = (t: number) => new Date(t).toLocaleDateString("sv");
 export const stamp = (d: string) => new Date(d + "T" + new Date().toTimeString().slice(0, 8)).getTime();
 export const isDev = (p: any) => /^alif\s+syakh$/i.test((p?.name || "").trim());
